@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smart Queue Monitoring System</title>
+<link rel="stylesheet" href="/style.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar glass">
+  <div class="logo">
+    <i class="fa-solid fa-people-line"></i>
+    <span>Smart<b>Queue</b></span>
+  </div>
+  <nav id="mainNav">
+    <a href="#home" class="active">Home</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#queue">Queue Status</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    <button id="menuToggle" class="icon-btn mobile-only"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-text">
+    <span class="badge"><i class="fa-solid fa-bolt"></i> AI-Powered Queue Intelligence</span>
+    <h1>Smart Queue <span class="grad">Monitoring</span> System</h1>
+    <p>An AI-powered digital queue management solution that reduces waiting time and improves customer experience across hospitals, banks, and public service centers.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Join Queue</a>
+      <a href="#dashboard" class="btn btn-ghost"><i class="fa-solid fa-gauge-high"></i> View Dashboard</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>1250+</b><span>Visitors Today</span></div>
+      <div><b>12</b><span>Active Queues</span></div>
+      <div><b>95%</b><span>AI Accuracy</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="core glass">
+        <i class="fa-solid fa-users-line"></i>
+        <p>Live Queue</p>
+        <h3 id="heroNow">A-105</h3>
+      </div>
+      <div class="chip c1 glass"><i class="fa-solid fa-clock"></i> 12 min</div>
+      <div class="chip c2 glass"><i class="fa-solid fa-bell"></i> Notify</div>
+      <div class="chip c3 glass"><i class="fa-solid fa-brain"></i> AI</div>
+      <div class="chip c4 glass"><i class="fa-solid fa-ticket"></i> Token</div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD LAYOUT -->
+<section id="dashboard" class="dashboard-wrap">
+  <aside class="sidebar glass">
+    <h4>Dashboard</h4>
+    <a href="#dashboard" class="active"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+    <a href="#queue"><i class="fa-solid fa-list-ol"></i> Live Queue</a>
+    <a href="#booking"><i class="fa-solid fa-ticket"></i> Book Token</a>
+    <a href="#ai"><i class="fa-solid fa-brain"></i> AI Prediction</a>
+    <a href="#analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+    <a href="#admin"><i class="fa-solid fa-user-shield"></i> Admin</a>
+    <a href="#about"><i class="fa-solid fa-circle-info"></i> About</a>
+  </aside>
+
+  <div class="dashboard-main">
+    <div class="section-head">
+      <h2>Dashboard Overview</h2>
+      <p>Real-time snapshot of your queue operations.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="stat-card glass grad-1">
+        <div class="icon"><i class="fa-solid fa-users"></i></div>
+        <div><span>Total Visitors Today</span><h3 id="statVisitors">1,250</h3></div>
+      </div>
+      <div class="stat-card glass grad-2">
+        <div class="icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div><span>Active Queues</span><h3 id="statQueues">12</h3></div>
+      </div>
+      <div class="stat-card glass grad-3">
+        <div class="icon"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div><span>Avg Waiting Time</span><h3><span id="statWait">18</span> min</h3></div>
+      </div>
+      <div class="stat-card glass grad-4">
+        <div class="icon"><i class="fa-solid fa-ticket"></i></div>
+        <div><span>Current Token</span><h3 id="statToken">A-105</h3></div>
+      </div>
+      <div class="stat-card glass grad-5">
+        <div class="icon"><i class="fa-solid fa-signal"></i></div>
+        <div><span>Queue Status</span><h3 class="status-ok"><i class="fa-solid fa-circle-check"></i> Running Smoothly</h3></div>
+      </div>
+    </div>
+
+    <!-- LIVE QUEUE -->
+    <div id="queue" class="panel glass">
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-tower-broadcast"></i> Live Queue Status</h3>
+        <span class="live-dot">LIVE</span>
+      </div>
+      <div class="queue-grid">
+        <div class="qbox">
+          <span>Now Serving</span>
+          <h2 id="nowServing">A-105</h2>
+        </div>
+        <div class="qbox">
+          <span>Next Token</span>
+          <h2 id="nextToken">A-106</h2>
+        </div>
+        <div class="qbox">
+          <span>Remaining People</span>
+          <h2 id="remaining">15</h2>
+          <div class="progress"><div class="bar" id="barRemaining" style="width:60%"></div></div>
+        </div>
+        <div class="qbox">
+          <span>Estimated Wait</span>
+          <h2><span id="estWait">12</span> min</h2>
+          <div class="progress"><div class="bar bar-warn" id="barWait" style="width:40%"></div></div>
+        </div>
+      </div>
+      <div class="queue-controls">
+        <button class="btn btn-primary" onclick="advanceQueue()"><i class="fa-solid fa-forward"></i> Next Token</button>
+        <button class="btn btn-ghost" onclick="increaseQueue()"><i class="fa-solid fa-plus"></i> Increase</button>
+        <button class="btn btn-ghost" onclick="decreaseQueue()"><i class="fa-solid fa-minus"></i> Decrease</button>
+        <button class="btn btn-ghost" onclick="updateStatus()"><i class="fa-solid fa-rotate"></i> Update Status</button>
+      </div>
+    </div>
+
+    <!-- TOKEN BOOKING + AI -->
+    <div class="two-col">
+      <div id="booking" class="panel glass">
+        <h3><i class="fa-solid fa-ticket"></i> Token Booking</h3>
+        <form id="tokenForm" class="form">
+          <label>Customer Name<input type="text" id="fName" placeholder="Enter your name" required/></label>
+          <label>Phone Number<input type="tel" id="fPhone" placeholder="+91 98765 43210" required/></label>
+          <label>Department
+            <select id="fDept" required>
+              <option value="">Select Department</option>
+              <option>General</option><option>Cardiology</option><option>Banking</option>
+              <option>Government Services</option><option>College Admissions</option>
+            </select>
+          </label>
+          <label>Service Type
+            <select id="fService" required>
+              <option value="">Select Service</option>
+              <option>Consultation</option><option>New Registration</option>
+              <option>Document Submission</option><option>Payment</option><option>Inquiry</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-primary full"><i class="fa-solid fa-bolt"></i> Generate Token</button>
+        </form>
+        <div id="tokenResult" class="token-result hidden">
+          <i class="fa-solid fa-circle-check ok"></i>
+          <h4>Token Generated Successfully</h4>
+          <div class="token-grid">
+            <div><span>Token Number</span><b id="rToken">—</b></div>
+            <div><span>Queue Position</span><b id="rPos">—</b></div>
+            <div><span>Est. Wait Time</span><b id="rWait">—</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ai" class="panel glass ai-panel">
+        <h3><i class="fa-solid fa-brain"></i> AI Prediction Panel</h3>
+        <div class="ai-grid">
+          <div><span>Current Queue Length</span><b><span id="aiLen">42</span> People</b></div>
+          <div><span>Crowd Level</span><b id="aiCrowd" class="tag tag-warn">Medium</b></div>
+          <div><span>Prediction</span><b id="aiPred">Peak crowd expected in 30 minutes.</b></div>
+          <div><span>Confidence Score</span>
+            <div class="confidence"><div class="cbar" id="cbar" style="width:95%"></div><span id="cVal">95%</span></div>
+          </div>
+        </div>
+        <button class="btn btn-primary full" onclick="runAI()"><i class="fa-solid fa-wand-magic-sparkles"></i> Run AI Prediction</button>
+        <ul id="aiOutput" class="ai-output hidden">
+          <li><i class="fa-solid fa-triangle-exclamation"></i> High visitor traffic detected.</li>
+          <li><i class="fa-solid fa-clock"></i> Waiting time may increase.</li>
+          <li><i class="fa-solid fa-user-plus"></i> Open one more counter.</li>
+          <li><i class="fa-solid fa-bell"></i> Customers will receive notifications.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div id="analytics" class="panel glass">
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-chart-line"></i> Queue Analytics</h3>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card"><h5>Daily Visitors</h5><canvas id="chartVisitors"></canvas></div>
+        <div class="chart-card"><h5>Average Waiting Time (min)</h5><canvas id="chartWait"></canvas></div>
+        <div class="chart-card"><h5>Queue Length</h5><canvas id="chartLength"></canvas></div>
+        <div class="chart-card"><h5>Peak Hours</h5><canvas id="chartPeak"></canvas></div>
+        <div class="chart-card wide"><h5>Counter Performance</h5><canvas id="chartCounter"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="admin" class="panel glass">
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-user-shield"></i> Admin Dashboard</h3>
+      </div>
+      <div class="admin-grid">
+        <div class="admin-card"><i class="fa-solid fa-ticket"></i><h4>Manage Tokens</h4><p>Issue, cancel, and reassign tokens.</p></div>
+        <div class="admin-card"><i class="fa-solid fa-desktop"></i><h4>Manage Counters</h4><p>Open or close service counters live.</p></div>
+        <div class="admin-card"><i class="fa-solid fa-chart-column"></i><h4>Queue Analytics</h4><p>Deep insights and trend reports.</p></div>
+        <div class="admin-card"><i class="fa-solid fa-file-lines"></i><h4>Reports</h4><p>Export daily and weekly reports.</p></div>
+        <div class="admin-card"><i class="fa-solid fa-bell"></i><h4>Notifications</h4><p>Send alerts to waiting customers.</p></div>
+        <div class="admin-card"><i class="fa-solid fa-comments"></i><h4>Customer Feedback</h4><p>Review ratings and improvements.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="section-head center">
+    <h2>Project Features</h2>
+    <p>Everything you need to run a modern smart queue.</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature glass"><i class="fa-solid fa-ticket"></i><h4>Digital Token Booking</h4><p>Instant online token generation.</p></div>
+    <div class="feature glass"><i class="fa-solid fa-tower-broadcast"></i><h4>Real-Time Monitoring</h4><p>Live queue tracking dashboard.</p></div>
+    <div class="feature glass"><i class="fa-solid fa-brain"></i><h4>AI Waiting Prediction</h4><p>Smart wait-time forecasts.</p></div>
+    <div class="feature glass"><i class="fa-solid fa-chart-line"></i><h4>Queue Analytics</h4><p>Visual insights and KPIs.</p></div>
+    <div class="feature glass"><i class="fa-solid fa-user-shield"></i><h4>Admin Dashboard</h4><p>Powerful management tools.</p></div>
+    <div class="feature glass"><i class="fa-solid fa-bell"></i><h4>Notification Alerts</h4><p>Instant SMS/push updates.</p></div>
+    <div class="feature glass"><i class="fa-solid fa-mobile-screen"></i><h4>Responsive Design</h4><p>Works on any device.</p></div>
+  </div>
+</section>
+
+<!-- HOW AI WORKS -->
+<section class="section alt">
+  <div class="section-head center">
+    <h2>How AI Works</h2>
+    <p>End-to-end AI-powered queue intelligence flow.</p>
+  </div>
+  <div class="flow">
+    <div class="flow-step glass"><i class="fa-solid fa-user-plus"></i><span>Customer Registration</span></div>
+    <div class="flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+    <div class="flow-step glass"><i class="fa-solid fa-ticket"></i><span>Token Generation</span></div>
+    <div class="flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+    <div class="flow-step glass"><i class="fa-solid fa-eye"></i><span>Queue Monitoring</span></div>
+    <div class="flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+    <div class="flow-step glass"><i class="fa-solid fa-brain"></i><span>AI Pattern Analysis</span></div>
+    <div class="flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+    <div class="flow-step glass"><i class="fa-solid fa-hourglass-half"></i><span>Waiting Time Prediction</span></div>
+    <div class="flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+    <div class="flow-step glass"><i class="fa-solid fa-sliders"></i><span>Queue Optimization</span></div>
+    <div class="flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+    <div class="flow-step glass"><i class="fa-solid fa-bell"></i><span>Customer Notification</span></div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section">
+  <div class="section-head center">
+    <h2>Benefits</h2>
+    <p>Value delivered to every stakeholder.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit glass">
+      <h4><i class="fa-solid fa-users"></i> For Customers</h4>
+      <ul><li>Reduced waiting time</li><li>Live queue updates</li><li>Digital token booking</li><li>Better experience</li></ul>
+    </div>
+    <div class="benefit glass">
+      <h4><i class="fa-solid fa-user-tie"></i> For Staff</h4>
+      <ul><li>Easy queue management</li><li>Reduced crowd</li><li>Improved efficiency</li></ul>
+    </div>
+    <div class="benefit glass">
+      <h4><i class="fa-solid fa-building"></i> For Organization</h4>
+      <ul><li>Better customer satisfaction</li><li>Data-driven decisions</li><li>Higher productivity</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section alt">
+  <div class="about-wrap">
+    <div class="section-head">
+      <h2>About the Project</h2>
+      <p>The <b>Smart Queue Monitoring System</b> helps organizations efficiently manage queues using digital token generation, real-time monitoring, analytics, and AI-inspired prediction techniques. It is designed for hospitals, banks, government offices, colleges, and public service centers to eliminate long waits and improve service quality.</p>
+      <div class="about-tags">
+        <span>AI-Inspired</span><span>Real-time</span><span>Scalable</span><span>Responsive</span><span>Analytics-Driven</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="section-head center">
+    <h2>Contact</h2>
+    <p>Get in touch with the developer.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card glass"><i class="fa-solid fa-diagram-project"></i><h4>Project</h4><p>Smart Queue Monitoring System</p></div>
+    <div class="contact-card glass"><i class="fa-solid fa-user"></i><h4>Developer</h4><p>Vasundhra</p></div>
+    <div class="contact-card glass"><i class="fa-solid fa-envelope"></i><h4>Email</h4><p>vasundhra@example.com</p></div>
+    <div class="contact-card glass"><i class="fa-solid fa-phone"></i><h4>Phone</h4><p>+91 90000 00000</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 Smart Queue Monitoring System · Developed by <b>Vasundhra</b></p>
+</footer>
+
+<!-- NOTIFICATION -->
+<div id="toast" class="toast"><i class="fa-solid fa-circle-info"></i> <span id="toastMsg">Notification</span></div>
+
+<script src="/script.js"></script>
+</body>
+</html>
